@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Analyzer</title>
+</head>
+<body>
+    <h1>AI Resume Analyzer</h1>
+
+    <form method="POST">
+        <textarea name="resume" rows="15" cols="70" placeholder="Paste your resume text here..."></textarea><br><br>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if score is not none %}
+        <h2>Match Score: {{ score }}/5</h2>
+
+        {% if missing %}
+            <h3>Missing Keywords:</h3>
+            <ul>
+                {% for word in missing %}
+                    <li>{{ word }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>All key skills present!</p>
+        {% endif %}
+    {% endif %}
+</body>
+</html>
